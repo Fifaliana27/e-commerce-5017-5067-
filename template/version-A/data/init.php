@@ -40,9 +40,15 @@ foreach ([
     ['Spring Collection', 130.00, 'Ensemble de printemps.', 'assets/images/women-03.jpg', 1],
     ['Classic Spring', 120.00, 'Tenue de printemps.', 'assets/images/men-01.jpg', 2],
     ['Air Force 1 X', 90.00, 'Basket basse blanche, talon et semelle noirs.', 'assets/images/men-02.jpg', 2],
+<<<<<<< HEAD
     ['Love Nana \'20', 150.00, 'Sweat à capuche.', 'assets/images/men-03.jpg', 2],
     ['School Collection', 80.00, 'Tenue d\'école.', 'assets/images/kid-01.jpg', 3],
     ['Summer Cap', 12.00, 'Casquette d\'été.', 'assets/images/kid-02.jpg', 3],
+=======
+    ['Love Nana 20', 150.00, 'Sweat à capuche.', 'assets/images/men-03.jpg', 2],
+    ['School Collection', 80.00, 'Tenue d''école.', 'assets/images/kid-01.jpg', 3],
+    ['Summer Cap', 12.00, 'Casquette d''été.', 'assets/images/kid-02.jpg', 3].
+>>>>>>> e5f62b9 (fonction tous_les_categories() terminer)
     ['Classic Kid', 30.00, 'Tenue enfant, résistante.', 'assets/images/kid-03.jpg', 3],
 ] as $row) {
     $st2->execute($row);
