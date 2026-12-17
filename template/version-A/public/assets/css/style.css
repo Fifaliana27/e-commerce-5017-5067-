@@ -1,0 +1,130 @@
+/* public/assets/css/style.css */
+:root {
+  --fond: #F5EFE6;
+  --texte: #1F1B16;
+  --accent: #B4472B;
+  --olive: #4F5B3A;
+  --texte-2: #4A433A;
+  --discret: #6B6358;
+  --titre: 'Fraunces', Georgia, serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+/* Conteneur de section (largeur max 1280px, marges latérales de 40px) */
+.conteneur {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+/* Boutons : plein, contour, lien souligné */
+.bouton {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 16px 32px;
+  font-weight: 700;
+  font-size: 16px;
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  cursor: pointer;
+}
+
+.bouton:hover {
+  color: #fff;
+  opacity: 0.92;
+}
+
+.bouton--contour {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 15px 30px;
+  font-weight: 700;
+  border: 1.5px solid var(--texte);
+  color: var(--texte);
+  background: transparent;
+}
+
+.bouton--contour:hover {
+  color: var(--texte);
+  background: rgba(31, 27, 22, 0.05);
+}
+
+.lien-souligne {
+  display: inline-block;
+  font-weight: 700;
+  border-bottom: 2px solid var(--texte);
+  padding: 6px 0;
+}
+
+/* Titres de section */
+.titre-section {
+  margin: 0;
+  font-family: var(--titre);
+  font-weight: 400;
+  font-size: 52px;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+/* Grilles */
+.grille {
+  display: grid;
+  gap: 24px;
+}
+
+.grille--4 {
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 24px;
+}
+
+/* Carte produit */
+.carte-produit {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.carte-produit img {
+  width: 100%;
+  aspect-ratio: 370 / 390;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.carte-produit__infos {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.carte-produit__titre {
+  font-family: var(--titre);
+  font-size: 20px;
+}
+
+.carte-produit__prix {
+  font-weight: 700;
+}
