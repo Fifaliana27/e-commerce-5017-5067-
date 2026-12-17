@@ -1,17 +1,22 @@
 <?php
+
 ini_set('display_errors', '1');
 ini_set('display_startup_errors', '1');
-error_reporting(E_ALL);
-require __DIR__ . '/../vendor/autoload.php';
 
-Flight::set('flight.views.path', __DIR__ . '/../app/views');
+$baseDir = dirname(__DIR__);
 
-Flight::register('db', PDO::class, ['sqlite:' . __DIR__ . '/../data/shop.db'], function (PDO $pdo) {
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-});
+require_once $baseDir . '/vendor/autoload.php';
 
-require __DIR__ . '/../app/config/routes.php';
+$dbPath = $baseDir . '/data/app.sqlite';
+$pdo = new PDO('sqlite:' . $dbPath);
+$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+
+Flight::set('pdo', $pdo);
+Flight::set('flight.views.path', $baseDir . '/app/views');
+
+require_once $baseDir . '/app/config/routes.php';
+
 Flight::set('flight.debug', true);
 Flight::set('flight.log_errors', true);
 Flight::start();
